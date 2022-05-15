@@ -1,4 +1,4 @@
-# Initial Setup
+# Initial Setup (Linux)
 
 First, you'll need a machine running Linux that supports `apt` package handling. For example, Debian/Ubuntu (Ubuntu being easiest in my opinion).
 
@@ -104,3 +104,34 @@ And away you go! Connect to your server by copying the instance public IPv4 and 
 xxx.xxx.xxx.xxx:8000
 
 If you haven't set up port forwarding for your machine, be sure to do so. There's lots of resources online for how to do so. I'm not going to go into detail on how to fully set up a Minecraft server beyond this system, as it's been covered in many, many places online.
+
+# Install Setup (Windows)
+
+My installer is a shell script intended to run on Linux or WSL systems. I am "one of those people" that considers Linux the best option for running dedicated servers, given how simple it is and how little space it can occupy on a host machine.
+
+If you'd rather run this program on Windows, this is 100% possible with a little manual setup, as the installer will not work. I may write a PowerShell script in the future, but this is not high on my priorities list.
+
+## Requirements
+
+You need to download NodeJS (version 18 is latest as-of writing this) and run the following commands using CMD or PowerShell within the ServerWatchCat directory:
+
+```
+npm install -g yarn@latest
+
+(after it finishes)
+yarn
+
+(move to bot directory)
+cd bot
+yarn
+```
+
+You can start the panel by running `yarn start` in the project directory, and the bot by running `yarn runBot`.
+
+Please keep in mind I am developing this with the intention of hosting on Linux systems, so if you encounter any issues with setup and usage of this project, they will be fairly low in priority for immediate fixes. I can, however, provide feedback "at-a-glance" if issues appear to be related to core functions of the project (not installation and not Minecraft functionality).
+
+I hope you can understand my reasoning for this... I like Windows for **client OS use**. Beyond that, I'm used to accessing servers via SSH, so I expect use cases for this project similarly.
+
+Additional support may be available in the future as development progresses.
+
+Enjoy!
