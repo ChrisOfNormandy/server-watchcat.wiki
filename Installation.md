@@ -110,7 +110,7 @@ If you haven't set up port forwarding for your machine, be sure to do so. There'
 ```
 sudo nano /etc/systemd/journald.conf
 
-# Change '#Storage=auto' to 'Storage=persistant'
+# Change '#Storage=auto' to 'Storage=persistent'
 # 'ctrl + x' to save and exit.
 
 # Restart the service:
@@ -128,6 +128,25 @@ sudo systemctl start|stop|restart watchcatpanel
 sudo systemctl start|stop|restart watchcatbot
 
 # (ex: sudo systemctl restart watchcatpanel)
+```
+
+I strongly suggest setting up alias commands for basic functions like restarting each service and / or printing logs for each service.
+
+You can do so by editing the `bash_aliases` file:
+```
+sudo nano ~/.bash_aliases
+
+# (inside the file)
+alias panel-logs='journalctl -f -o cat -u watchcatpanel'
+alias bot-logs='journalctl -f -o cat -u watchcatbot'
+alias panel-restart='sudo systemctl restart watchcatpanel'
+alias bot-restart='sudo systemctl restart watchcatbot'
+
+# (save and exit)
+
+source ~/.bash_aliases
+# or restart your bash session / terminal
+
 ```
 
 # Install Setup (Windows)
