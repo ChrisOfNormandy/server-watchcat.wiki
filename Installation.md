@@ -105,6 +105,31 @@ xxx.xxx.xxx.xxx:8000
 
 If you haven't set up port forwarding for your machine, be sure to do so. There's lots of resources online for how to do so. I'm not going to go into detail on how to fully set up a Minecraft server beyond this system, as it's been covered in many, many places online.
 
+### Establishing Logging
+
+```
+sudo nano /etc/systemd/journald.conf
+
+# Change '#Storage=auto' to 'Storage=persistant'
+# 'ctrl + x' to save and exit.
+
+# Restart the service:
+
+sudo systemctl restart systemd-journald
+
+# Then to view service logs:
+
+journalctl -f -o cat -u watchcatpanel
+journalctl -f -o cat -u watchcatbot
+
+# To start / stop / restart each service:
+
+sudo systemctl start|stop|restart watchcatpanel
+sudo systemctl start|stop|restart watchcatbot
+
+# (ex: sudo systemctl restart watchcatpanel)
+```
+
 # Install Setup (Windows)
 
 My installer is a shell script intended to run on Linux or WSL systems. I am "one of those people" that considers Linux the best option for running dedicated servers, given how simple it is and how little space it can occupy on a host machine.
